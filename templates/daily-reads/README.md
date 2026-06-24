@@ -15,6 +15,7 @@ title: <piece title>
 author: <author>
 publication: <publication or blog name>
 url: <full URL>
+url_verified:              # filled by `thoughtshift verify`
 difficulty: light | medium | deep
 read_time_min: <integer>
 status: unread             # → read | skipped

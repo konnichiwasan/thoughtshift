@@ -33,6 +33,7 @@ class DailyRead:
     status: str
     rating: Optional[int]
     tags: tuple[str, ...]
+    url_verified: Optional[str]
     pitch: str
     reaction: str
     notes: str
@@ -72,6 +73,7 @@ class DailyRead:
             status=str(fm.get("status", "unread")),
             rating=fm.get("rating") if isinstance(fm.get("rating"), int) else None,
             tags=tuple(fm.get("tags") or ()),
+            url_verified=(str(fm["url_verified"]) if fm.get("url_verified") else None),
             pitch=sections.get("Pitch", "").strip(),
             reaction=sections.get("Reaction", "").strip(),
             notes=sections.get("Notes", "").strip(),

@@ -24,6 +24,7 @@ from rich.table import Table
 
 from .render import build_ratings_table, load_prompt, load_template_dir, render_recommender, render_scan
 from .vault import find_vault, read_vault, recent_picks
+from .verify import verify_url, write_back_verification
 
 app = typer.Typer(
     name="thoughtshift",
@@ -147,15 +148,32 @@ def status(
     table.add_column("Publication")
     table.add_column("Rating", justify="right")
     table.add_column("Status")
+    table.add_column("URL")
     for r in sorted(recent, key=lambda r: r.date, reverse=True):
+        if r.url_verified is None:
+            url_cell = "[yellow]unchecked[/yellow]"
+        elif r.url_verified.startswith("verified"):
+            url_cell = "[green]ok[/green]"
+        else:
+            url_cell = "[red]FAILED[/red]"
         table.add_row(
             str(r.date),
             r.author,
             r.publication,
             str(r.rating) if r.rating is not None else "—",
             r.status,
+            url_cell,
         )
     console.print(table)
+
+    unchecked = sum(1 for r in recent if r.url_verified is None)
+    failed = sum(1 for r in recent if r.url_verified and not r.url_verified.startswith("verified"))
+    if unchecked or failed:
+        console.print()
+        if unchecked:
+            console.print(f"[yellow]{unchecked} URL(s) unchecked.[/yellow] Run `thoughtshift verify`.")
+        if failed:
+            console.print(f"[red]{failed} URL(s) failed last verification.[/red] Re-pick or re-verify.")
 
     rated = [r for r in reads if r.is_rated and r.rating is not None]
     if rated:
@@ -166,6 +184,61 @@ def status(
         for rating in sorted(counts.keys(), reverse=True):
             bar = "█" * counts[rating]
             console.print(f"  {rating}★ {bar} {counts[rating]}")
+
+
+@app.command()
+def verify(
+    vault: Optional[Path] = typer.Option(
+        None, "--vault", help="Vault path (auto-detected if omitted)."
+    ),
+    only_unchecked: bool = typer.Option(
+        False, "--only-unchecked", help="Skip URLs that already have a recorded verification."
+    ),
+    since_days: int = typer.Option(
+        30, "--since-days", help="Only verify picks added within this many days."
+    ),
+) -> None:
+    """Probe each pick's URL and record the result in its frontmatter.
+
+    Run this after the LLM produces a new daily file. Verification is the
+    line of defense against hallucinated URLs — the recommender prompt asks
+    the LLM to be careful, but this is the check that actually catches it.
+    """
+    from datetime import timedelta
+
+    vault_path = _resolve_vault(vault)
+    reads = read_vault(vault_path)
+    cutoff = date_cls.today() - timedelta(days=since_days)
+    reads = [r for r in reads if r.date >= cutoff]
+    if only_unchecked:
+        reads = [r for r in reads if r.url_verified is None]
+    if not reads:
+        console.print("[green]Nothing to verify.[/green]")
+        return
+
+    table = Table(show_header=True, header_style="bold")
+    table.add_column("Date")
+    table.add_column("Author")
+    table.add_column("URL", overflow="fold")
+    table.add_column("Result")
+
+    ok = 0
+    failed = 0
+    for r in sorted(reads, key=lambda r: r.date):
+        result = verify_url(r.url)
+        write_back_verification(r.path, result)
+        if result.ok:
+            ok += 1
+            result_cell = f"[green]OK {result.status}[/green]"
+        else:
+            failed += 1
+            detail = str(result.status) if result.status is not None else (result.error or "?")
+            result_cell = f"[red]FAIL {detail}[/red]"
+        table.add_row(str(r.date), r.author, r.url, result_cell)
+    console.print(table)
+    console.print(f"\n[bold]{ok}[/bold] OK, [bold]{failed}[/bold] failed.")
+    if failed:
+        raise typer.Exit(code=1)
 
 
 if __name__ == "__main__":

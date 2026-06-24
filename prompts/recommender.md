@@ -46,7 +46,7 @@ The reader's per-piece feedback signals from recent reads, newest first. **These
 2. **Recency (default).** Default to pieces published in the last 12 months.
 3. **Foundational exception (rare).** Older pieces are eligible if and only if they are canonical thought-shifting works that have demonstrably reorganized how a field thinks. Cap: at most ~1 in 6 picks. When invoked, the pitch must justify why this older piece earns its slot over any recent piece in the same domain.
 4. **Topic diversity (hard).** At most 2 consecutive picks in the same broad domain. If the last 2 picks were the same domain, the next pick must shift.
-5. **No hallucinated URLs.** The URL must point to a real, currently-reachable piece. If you are not confident, say so explicitly in the pitch and prefer a piece you can verify.
+5. **No hallucinated URLs (hard).** The URL must point to a real, currently-reachable piece. Prefer URLs you can quote near-verbatim from training data (canonical author/publication homepages, well-known archive paths). The CLI will run `thoughtshift verify` against your URL after this pick lands; a failed verification will be recorded in the daily file and surfaced in `thoughtshift status`. If you are not confident the URL resolves, do not invent one — pick a different piece whose URL you can stand behind, or leave the `url:` field as `<unknown — verify before saving>` and explain in the pitch.
 
 ## Down-weights (avoid unless they clearly thought-shift)
 
@@ -76,6 +76,7 @@ title: <title>
 author: <author>
 publication: <publication>
 url: <url>
+url_verified:
 difficulty: <light | medium | deep>
 read_time_min: <integer>
 status: unread
@@ -112,6 +113,6 @@ Verify each of the following silently, then proceed:
 - The pick's domain is not the same as the last 2 picks (unless the rating table strongly justifies a third).
 - The pick's recency is within 12 months, OR you are explicitly invoking the foundational exception and the pitch justifies it.
 - The pitch leads with a thought-shift, not a summary.
-- The URL is one you are confident is real.
+- The URL is one you are confident is real. If you cannot stand behind the URL, do not fabricate — pick a different piece. Verification will catch you.
 
 If any of these fail, pick a different piece.

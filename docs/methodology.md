@@ -30,10 +30,11 @@ title: How to Solve It
 author: George Polya
 publication: Princeton University Press
 url: https://example.org/polya-how-to-solve-it
+url_verified:          # filled by `thoughtshift verify`
 difficulty: deep
 read_time_min: 30
-status: unread        # → read | skipped
-rating:               # 1–5 once read
+status: unread         # → read | skipped
+rating:                # 1–5 once read
 tags: [problem-solving, heuristics]
 ---
 ```
@@ -110,7 +111,7 @@ The LLM produces a `preferences.md` document with the implied taste signature. T
 - **Reaction-drift.** The reader stops writing reactions because they're busy. The recommender has no signal. Mitigation: a minimal one-line reaction is fine. Even "DNF, too dense" is signal.
 - **Over-fitting to a hot Signal.** A single strongly-worded Signal block ("more of X") gets followed three picks in a row. Mitigation: diversity ledger + the scan's rebalancing.
 - **Canon-drift.** Recommender starts leaning on the foundational exception too often. Mitigation: scan caps the rate.
-- **The LLM hallucinates URLs.** Real risk. The recommender should always include a URL it can verify. The CLI does not auto-verify; the reader should sanity-check the URL when opening the daily file. Future versions could add a fetch-step.
+- **The LLM hallucinates URLs.** Real and persistent risk. Treated as a first-class concern, not an aspiration. Every pick is followed by an actual `thoughtshift verify` pass — a HEAD request (falling back to GET) against the URL, with the result written back into the daily file's frontmatter as `url_verified:`. The recommender prompt is also written to refuse fabrication: it instructs the LLM to leave the URL blank rather than invent one it cannot stand behind, because verification will catch it. Failed verifications are surfaced in `thoughtshift status` so a broken pick cannot quietly sit in the vault.
 
 ## 9. Why a CLI at all, instead of just prompts
 
@@ -128,3 +129,5 @@ The CLI is intentionally thin. It has no opinions about how to run the LLM, no A
 - **Scan**: every 2–4 weeks, or whenever the recommender feels off. The scan is cheap. Run it often.
 
 A note on automation: the daily-pick step is the only one worth scheduling. The reaction step requires you. The scan should be deliberate — run it when you want to recalibrate, not on a schedule. Scheduled scans tend to produce noisy diffs.
+
+A note on verification: `thoughtshift verify` is a step in the daily loop, not an optional advanced command. Run it after each pick is saved (or pipe it into the same automation that saves the LLM output). A pick whose URL has never been verified will appear in `thoughtshift status` with a yellow `unchecked` marker, and a pick whose URL failed verification will appear in red. The cost is one HTTP request per pick; the benefit is that the vault never silently accumulates dead links.

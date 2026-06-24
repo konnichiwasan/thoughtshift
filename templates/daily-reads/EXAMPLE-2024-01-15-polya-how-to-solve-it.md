@@ -5,6 +5,7 @@ title: "How to Solve It"
 author: George Polya
 publication: Princeton University Press
 url: https://example.org/polya-how-to-solve-it
+url_verified:
 difficulty: deep
 read_time_min: 30
 status: unread

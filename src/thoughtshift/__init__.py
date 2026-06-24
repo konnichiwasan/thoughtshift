@@ -9,6 +9,7 @@ from .render import (
     render_recommender,
     render_scan,
 )
+from .verify import VerificationResult, verify_url, write_back_verification
 
 __all__ = [
     "__version__",
@@ -20,4 +21,7 @@ __all__ = [
     "load_prompt",
     "render_recommender",
     "render_scan",
+    "VerificationResult",
+    "verify_url",
+    "write_back_verification",
 ]

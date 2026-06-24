@@ -22,7 +22,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from .render import build_ratings_table, load_prompt, load_template_dir, render_recommender, render_scan
+from .render import load_prompt, load_template_dir, render_recommender, render_scan
 from .vault import find_vault, read_vault, recent_picks
 from .verify import verify_url, write_back_verification
 

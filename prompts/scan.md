@@ -38,7 +38,7 @@ A clean rating distribution. Counts at each star level. Top 3 hits, bottom 3 mis
 
 What characteristic(s) consistently predict a high rating? What consistently predicts a low rating? **Be concrete.** Don't say "the reader likes psychology." Say something like:
 
-> The two 5-star pieces (Meadows 1972, Hamming 1986) are both foundational systems-thinking primers older than 30 years. The two 2-star pieces (Ritchie 2025, Dattani 2025) are both macro-historical surveys of aggregate-population outcomes. The pattern: *systems-thinking primers that retool how you decompose a problem outscore well-researched macro-surveys, regardless of recency.*
+> The two 5-star pieces (Polya 1945, Brooks 1986) are both foundational primers on how to think about hard problems, older than 30 years. The two 2-star pieces (Hartley 2025, Okafor 2025) are both macro-historical surveys of aggregate-population outcomes. The pattern: *primers that retool how you decompose a problem outscore well-researched macro-surveys, regardless of recency.*
 
 Aim for 2 to 4 stable patterns. Cite specific entries from the ratings table for each one.
 

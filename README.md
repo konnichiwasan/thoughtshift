@@ -69,7 +69,7 @@ The scan is the part that matters. It's where revealed preference overrides stat
 These are explained in `docs/methodology.md`. The short list:
 
 - **Thought-shifting is the primary criterion**, not novelty or eminence. A canonical 1972 framework can outscore a perfectly-researched 2025 essay if the framework reorganizes how you think.
-- **Recency is a default, not a hard rule.** Most picks are <12 months old. The exception is named: foundational thought-shifting works (Meadows-class, Hamming-class). The exception is deliberate, not casual.
+- **Recency is a default, not a hard rule.** Most picks are <12 months old. The exception is named: foundational thought-shifting works (Polya-class, Brooks-class). The exception is deliberate, not casual.
 - **Source diversity is enforced.** No author, publication, or URL repeats inside a 30-day rolling window. Bucket rotation across categories is a soft secondary rule.
 - **Situational signals are tie-breakers.** The Signal block on a single piece reflects how that piece landed — not a stable preference. The recommender uses the rating table as the dominant input.
 - **The vault is the database.** No SQLite, no JSON state file. The CLI reads your daily-reads folder. Your reads are portable, greppable, and survive you uninstalling the tool.
@@ -90,7 +90,7 @@ thoughtshift/
 ├── templates/
 │   ├── daily-reads/
 │   │   ├── README.md             vault conventions
-│   │   └── EXAMPLE-2024-01-15-meadows-leverage-points.md
+│   │   └── EXAMPLE-2024-01-15-polya-how-to-solve-it.md
 │   ├── log.md                    append-only system log
 │   └── preferences.md            starting prior, written during onboarding
 ├── src/thoughtshift/

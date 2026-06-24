@@ -31,11 +31,11 @@ def test_build_ratings_table_high_to_low(synthetic_vault: Path) -> None:
     reads = read_vault(synthetic_vault)
     table = build_ratings_table(reads)
     # Two 5-star picks should appear before the 2-star pick in the table body.
-    meadows_idx = table.index("Meadows")
-    hamming_idx = table.index("Hamming")
+    polya_idx = table.index("Polya")
+    brooks_idx = table.index("Brooks")
     survey_idx = table.index("A Recent Survey")
-    assert meadows_idx < survey_idx
-    assert hamming_idx < survey_idx
+    assert polya_idx < survey_idx
+    assert brooks_idx < survey_idx
     # Unrated picks should NOT appear.
     assert "Unread Author A" not in table
 
@@ -60,7 +60,7 @@ def test_render_recommender_fills_placeholders(synthetic_vault: Path) -> None:
         assert placeholder not in out, f"unfilled: {placeholder}"
 
     # The ledger should mention all 5 recent picks.
-    for author in ("Meadows", "Hamming", "Test Author", "Unread Author A", "Unread Author B"):
+    for author in ("Polya", "Brooks", "Test Author", "Unread Author A", "Unread Author B"):
         assert author in out
 
 

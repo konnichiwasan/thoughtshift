@@ -26,15 +26,15 @@ Frontmatter:
 ---
 type: daily-read
 date: 2024-01-15
-title: Leverage Points: Places to Intervene in a System
-author: Donella Meadows
-publication: Donella Meadows Project
-url: https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/
+title: How to Solve It
+author: George Polya
+publication: Princeton University Press
+url: https://example.org/polya-how-to-solve-it
 difficulty: deep
 read_time_min: 30
 status: unread        # → read | skipped
 rating:               # 1–5 once read
-tags: [systems-thinking]
+tags: [problem-solving, heuristics]
 ---
 ```
 
@@ -65,7 +65,7 @@ Default: nothing older than 12 months from today's date.
 
 Why a recent-bias default at all? Because the most common failure mode of a "great reading list" is calcifying into a canon — same 40 essays everyone has already read, recycled forever. A reader who wants the canon already knows where to find it. The system is more useful for keeping a feed of fresh, recent, high-quality long-form in front of them.
 
-Exception: foundational thought-shifting works. Some pieces — Meadows' "Leverage Points" (1997), Hamming's "You and Your Research" (1986), Polya's "How to Solve It" (1945) — have demonstrably reorganized how a field thinks and stay relevant precisely because they are foundational, not because they are timely. These are eligible.
+Exception: foundational thought-shifting works. Some pieces — Polya's "How to Solve It" (1945), Brooks' "No Silver Bullet" (1986), Christopher Alexander's "A Pattern Language" (1977) — have demonstrably reorganized how a field thinks and stay relevant precisely because they are foundational, not because they are timely. These are eligible.
 
 The exception is **named and deliberate**, not casual. The recommender should not invoke it more than ~1 in 6 picks. When invoked, the pitch must explain why this older piece earns its slot over any recent piece in the same domain.
 

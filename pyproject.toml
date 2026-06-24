@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "thoughtshift"
+version = "0.1.0"
+description = "A feedback-loop reading recommender that learns what reorganizes how you think."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["reading", "recommender", "obsidian", "knowledge-management", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "typer>=0.12",
+    "pyyaml>=6.0",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+thoughtshift = "thoughtshift.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/your-handle/thoughtshift"
+Issues = "https://github.com/your-handle/thoughtshift/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thoughtshift"]
+
+# Bundle prompts and templates inside the installed package so the CLI can
+# read them via importlib.resources without depending on the repo layout.
+[tool.hatch.build.targets.wheel.force-include]
+"prompts" = "thoughtshift/_data/prompts"
+"templates" = "thoughtshift/_data/templates"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

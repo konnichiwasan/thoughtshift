@@ -18,7 +18,7 @@ from typing import Optional
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-USER_AGENT = "thoughtshift/0.1 (+https://github.com/your-handle/thoughtshift)"
+USER_AGENT = "thoughtshift/0.1 (+https://github.com/konnichiwasan/thoughtshift)"
 TIMEOUT_SECONDS = 10.0
 PLACEHOLDER_HOSTS = ("example.org", "example.com", "localhost")
 

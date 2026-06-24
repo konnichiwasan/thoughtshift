@@ -33,3 +33,49 @@ Thumbs.db
 # Local notes / scratch
 notes.local.md
 TODO.local.md
+
+# Secrets / credentials / auth metadata — never commit these.
+# Defense in depth; the project does not write or read any of them, but
+# contributors may have them on their machines.
+.env
+.env.*
+*.env
+!example.env
+
+secrets/
+credentials/
+credentials.json
+service-account*.json
+
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.pkcs12
+*.token
+
+# Cloud / package manager auth
+.aws/
+.gcp/
+.azure/
+.ssh/
+.kube/
+.netrc
+.npmrc
+.pypirc
+.pip/pip.conf
+
+# Password manager exports
+*.kdbx
+*.kdb
+*.1pux
+
+# Browser session / cookie exports
+cookies.txt
+*.cookies
+
+# Backup files that frequently contain edits with secrets
+*.bak
+*.orig

@@ -1,6 +1,6 @@
 # thoughtshift
 
-A feedback-loop reading recommender that learns what reorganizes how you think.
+Daily long-form reading picks that learn from your ratings, reactions, and preferences.
 
 One long-form piece a day, delivered to your markdown vault. You react. The recommender recalibrates. The bar isn't novelty or eminence or trending-on-X — it's whether a piece reorganizes how you approach a problem you actually have.
 
